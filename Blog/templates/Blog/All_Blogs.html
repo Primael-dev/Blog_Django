@@ -1,0 +1,30 @@
+{% extends "Blog/base.html" %}
+{% block content %}
+<div class="w-full bg-base-200">
+    <div class="mb-4 text-center">
+        <a href="{% url 'Add' %}" class="btn btn-primary w-full">Ajouter un BLOG</a>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4 p-4">
+
+        {% for blog in les_blogs %}
+        <div class="card bg-base-100 w-96 shadow-xl">
+            <figure>
+                <img src="{{ blog.image.url }}" alt="{{ blog.nom }}" />
+            </figure>
+            <div class="card-body">
+                <h2 class="card-title">{{ blog.nom }}</h2>
+                <p>{{ blog.description }}</p>
+                <p class="text-sm text-gray-500">Créé le : {{ blog.date|date:"l d F Y à H:i" }}</p>
+                <div class="card-actions justify-end mt-4">
+                    <a href="{%url 'modif' blog.id %}" class="btn btn-primary btn-sm">Modifier</a>
+                    <a href="{%url 'delete' blog.id %}" class="btn btn-soft btn-primary btn-sm">Supprimer</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}
